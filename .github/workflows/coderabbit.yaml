@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"
+
+  high_level_summary: true
+  collapse_walkthrough: false
+  changed_files_summary: true
+  review_status: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+    incremental_reviews: true
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+      - "SKIP REVIEW"
+      - "[skip ci]"
+      - "chore:"
+    base_branches:
+      - "main"
+      - "master"
+      - "develop"
+      - "release/*"
+
+  instructions: |
+    You are reviewing a Java Maven project.
+    Focus only on:
+    - Bugs, logic errors, incorrect behavior
+    - Security vulnerabilities (injection, XXE, deserialization)
+    - Null pointer risks and unchecked exceptions
+    - Concurrency issues
+    - Resource leaks
+    - Performance anti-patterns
+
+    Do NOT comment on:
+    - Formatting or style
+    - Imports
+    - Javadoc completeness
+    - Naming preferences
+
+    Be concise. One comment per issue.
+
+  path_filters:
+    - "!target/**"
+    - "!**/target/**"
+    - "!**/pom.xml.versionsBackup"
+    - "!**/.mvn/wrapper/maven-wrapper.properties"
+    - "!mvnw"
+    - "!mvnw.cmd"
+    - "!**/generated-sources/**"
+    - "!**/generated/**"
+    - "!**/*Generated*.java"
+    - "!**/*_.java"
+    - "!**/Q*.java"
+    - "!.idea/**"
+    - "!**/*.iml"
+    - "!.DS_Store"
+    - "!**/.classpath"
+    - "!**/.project"
+    - "!**/.settings/**"
+    - "!node_modules/**"
+    - "!**/package-lock.json"
+    - "!**/yarn.lock"
+    - "!**/pnpm-lock.yaml"
+    - "!**/__snapshots__/**"
+    - "!**/*.class"
+    - "!**/*.jar"
+    - "!**/*.war"
+    - "!**/*.ear"
+
+  path_instructions:
+    - path: "src/main/java/**"
+      instructions: |
+        Production Java code:
+        - Check null handling
+        - Flag unchecked casts
+        - Ensure resources are closed
+        - Avoid System.out.println
+
+    - path: "src/main/java/**/service/**"
+      instructions: |
+        Service layer:
+        - Validate business logic
+        - Check transactional boundaries
+
+    - path: "src/main/java/**/repository/**"
+      instructions: |
+        Repository layer:
+        - Detect N+1 queries
+        - Ensure pagination for large datasets
+
+    - path: "src/main/java/**/controller/**"
+      instructions: |
+        Controller layer:
+        - Validate inputs
+        - Ensure proper HTTP status codes
+        - Avoid exposing sensitive data
+
+    - path: "src/main/java/**/security/**"
+      instructions: |
+        Security-critical:
+        - No hardcoded secrets
+        - Validate tokens properly
+        - Avoid insecure randomness
+
+    - path: "src/test/java/**"
+      instructions: |
+        Test code:
+        - Ensure assertions exist
+        - Cover edge cases
+
+    - path: "pom.xml"
+      instructions: |
+        Maven POM:
+        - Avoid outdated dependencies
+        - No snapshot in releases
+
+  tools:
+    gitleaks:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    hadolint:
+      enabled: true
+    ruff:
+      enabled: false
+    eslint:
+      enabled: false
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "auto"
